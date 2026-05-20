@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Your personal Life Dashboard — To-Do list, Focus Timer, Quick Links, and more." />
+  <title>Life Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+    <div class="bg-blob bg-blob-3"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" role="banner">
+    <div class="header-brand">
+      <div class="brand-logo" aria-hidden="true">
+        <!-- Spark / diamond SVG icon -->
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+        </svg>
+      </div>
+      <span class="brand-name">Life Dashboard</span>
+    </div>
+    <div class="header-actions">
+      <button id="btn-theme" class="icon-btn" title="Toggle theme" aria-label="Toggle light/dark mode">
+        <!-- Moon icon (dark mode indicator) -->
+        <svg id="icon-moon" class="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <!-- Sun icon (light mode indicator) -->
+        <svg id="icon-sun" class="theme-icon hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+      </button>
+      <button id="btn-name" class="icon-btn" title="Edit your name" aria-label="Edit name">
+        <!-- Edit / Pencil icon -->
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="dashboard" id="main-content">
+
+    <!-- ─── GREETING CARD ─── -->
+    <section class="card card-greeting" id="section-greeting" aria-label="Greeting and time">
+      <div class="greeting-left">
+        <p id="greeting-msg" class="greeting-msg">Good morning</p>
+        <h1 id="greeting-name" class="greeting-name">Hello, Friend</h1>
+        <div class="greeting-pulse" aria-hidden="true"></div>
+      </div>
+      <div class="greeting-clock">
+        <p id="clock-time" class="clock-time">00:00:00</p>
+        <p id="clock-date" class="clock-date">Loading...</p>
+      </div>
+    </section>
+
+    <!-- ─── FOCUS TIMER CARD ─── -->
+    <section class="card card-timer" id="section-timer" aria-label="Focus timer">
+      <div class="card-header">
+        <h2 class="card-title">
+          <!-- Target/crosshair icon -->
+          <span class="card-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+            </svg>
+          </span>
+          Focus Timer
+        </h2>
+        <button id="btn-timer-settings" class="text-btn" title="Change timer duration" aria-expanded="false">
+          <!-- Settings sliders icon -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+            <circle cx="16" cy="6" r="2" fill="currentColor" stroke="none"/><circle cx="8" cy="12" r="2" fill="currentColor" stroke="none"/><circle cx="14" cy="18" r="2" fill="currentColor" stroke="none"/>
+          </svg>
+          Settings
+        </button>
+      </div>
+
+      <!-- Timer settings panel -->
+      <div id="timer-settings-panel" class="settings-panel hidden" role="region" aria-label="Timer settings">
+        <label for="timer-duration-input" class="settings-label">Duration (minutes)</label>
+        <div class="settings-row">
+          <input id="timer-duration-input" class="settings-input" type="number" min="1" max="120" value="25" aria-label="Timer duration in minutes" />
+          <button id="btn-timer-apply" class="pill-btn">Apply</button>
+        </div>
+      </div>
+
+      <div class="timer-display" aria-live="polite">
+        <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+          <circle class="ring-track" cx="110" cy="110" r="96" />
+          <circle id="ring-progress" class="ring-progress" cx="110" cy="110" r="96" />
+        </svg>
+        <div class="timer-center">
+          <span id="timer-time" class="timer-time">25:00</span>
+          <span id="timer-label" class="timer-label">FOCUS</span>
+        </div>
+      </div>
+
+      <div class="timer-controls">
+        <button id="btn-reset" class="timer-btn btn-ghost" aria-label="Reset timer">
+          <!-- Refresh / reset icon -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/>
+          </svg>
+          Reset
+        </button>
+        <button id="btn-start" class="timer-btn btn-primary" aria-label="Start timer">
+          <!-- Play icon -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+          Start
+        </button>
+        <button id="btn-stop" class="timer-btn btn-warn hidden" aria-label="Pause timer">
+          <!-- Pause icon -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+            <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+          </svg>
+          Pause
+        </button>
+      </div>
+    </section>
+
+    <!-- ─── TODO LIST CARD ─── -->
+    <section class="card card-todo" id="section-todo" aria-label="To-do list">
+      <div class="card-header">
+        <h2 class="card-title">
+          <!-- Checklist icon -->
+          <span class="card-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+          </span>
+          Tasks
+          <span id="todo-count" class="badge" aria-label="active tasks">0</span>
+        </h2>
+        <div class="todo-header-actions">
+          <button id="btn-sort" class="text-btn" title="Sort tasks" aria-label="Sort tasks">
+            <!-- Sort icon -->
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            Sort
+          </button>
+        </div>
+      </div>
+
+      <div class="todo-input-row">
+        <input id="todo-input" class="todo-input" type="text" placeholder="Add a new task..." aria-label="New task input" maxlength="100" />
+        <button id="btn-add-todo" class="add-btn" aria-label="Add task">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+        </button>
+      </div>
+
+      <ul id="todo-list" class="todo-list" aria-label="Task list" aria-live="polite">
+        <!-- Tasks rendered by JS -->
+      </ul>
+
+      <div id="todo-empty" class="empty-state hidden">
+        <!-- Inbox / empty icon -->
+        <span class="empty-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+          </svg>
+        </span>
+        <p>No tasks yet. Add one above!</p>
+      </div>
+    </section>
+
+    <!-- ─── QUICK LINKS CARD ─── -->
+    <section class="card card-links" id="section-links" aria-label="Quick links">
+      <div class="card-header">
+        <h2 class="card-title">
+          <!-- Link / chain icon -->
+          <span class="card-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+            </svg>
+          </span>
+          Quick Links
+        </h2>
+        <button id="btn-add-link" class="text-btn" aria-expanded="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Add Link
+        </button>
+      </div>
+
+      <!-- Add link form -->
+      <div id="link-form" class="settings-panel hidden" role="region" aria-label="Add link form">
+        <div class="settings-row">
+          <input id="link-name-input" class="settings-input" type="text" placeholder="Label (e.g. YouTube)" aria-label="Link label" maxlength="30" />
+          <input id="link-url-input" class="settings-input" type="url" placeholder="https://..." aria-label="Link URL" />
+          <button id="btn-save-link" class="pill-btn">Save</button>
+        </div>
+      </div>
+
+      <div id="links-grid" class="links-grid" aria-live="polite">
+        <!-- Links rendered by JS -->
+      </div>
+
+      <div id="links-empty" class="empty-state hidden">
+        <!-- Globe / network icon -->
+        <span class="empty-icon" aria-hidden="true">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+        </span>
+        <p>No links yet. Add your favorites!</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== NAME MODAL ===== -->
+  <div id="name-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <div>
+          <h3 id="modal-title" class="modal-title">What's your name?</h3>
+          <p class="modal-sub">Personalize your greeting</p>
+        </div>
+      </div>
+      <input id="name-input" class="modal-input" type="text" placeholder="Enter your name..." maxlength="30" aria-label="Your name" />
+      <div class="modal-actions">
+        <button id="btn-modal-cancel" class="modal-btn btn-cancel">Cancel</button>
+        <button id="btn-modal-save" class="modal-btn btn-save">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Save
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOAST ===== -->
+  <div id="toast" class="toast hidden" role="alert" aria-live="assertive"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
