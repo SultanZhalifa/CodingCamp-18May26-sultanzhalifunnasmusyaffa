@@ -539,8 +539,8 @@ function renderLinks() {
     const iconHtml   = faviconUrl
       ? `<img class="link-favicon" src="${faviconUrl}" alt="" loading="lazy"
               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-         <div class="link-favicon-fallback" style="display:none">${getLinkInitial(link.label)}</div>`
-      : `<div class="link-favicon-fallback">${getLinkInitial(link.label)}</div>`;
+         <div class="link-favicon-fallback" style="display:none">${escapeHtml(getLinkInitial(link.label))}</div>`
+      : `<div class="link-favicon-fallback">${escapeHtml(getLinkInitial(link.label))}</div>`;
 
     div.innerHTML = `
       ${iconHtml}
