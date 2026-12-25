@@ -3,14 +3,14 @@
    Modern · Elegant · Responsive · Zero-emoji
    ============================================================ */
 
-/* ─── RESET ─── */
+/* RESET */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-/* ─── DESIGN TOKENS ─── */
+/* DESIGN TOKENS */
 :root,
 [data-theme="dark"] {
   /* Surfaces */
@@ -108,7 +108,7 @@
   --ring-stroke:     #6d28d9;
 }
 
-/* ─── BASE ─── */
+/* BASE */
 html {
   font-size: 16px;
   scroll-behavior: smooth;
@@ -126,7 +126,7 @@ body {
   line-height: 1.5;
 }
 
-/* ─── BACKGROUND ─── */
+/* BACKGROUND */
 .bg-canvas {
   position: fixed;
   inset: 0;
@@ -187,7 +187,7 @@ body {
 [data-theme="light"] .bg-blob { opacity: 0.5; }
 [data-theme="light"] .bg-noise { opacity: 0.2; }
 
-/* ─── HEADER ─── */
+/* HEADER */
 .header {
   position: sticky;
   top: 0;
@@ -277,7 +277,7 @@ body {
   box-shadow: 0 0 0 3px rgba(124,58,237,0.2);
 }
 
-/* ─── DASHBOARD GRID ─── */
+/* DASHBOARD GRID */
 .dashboard {
   position: relative;
   z-index: 1;
@@ -289,7 +289,7 @@ body {
   margin: 0 auto;
 }
 
-/* ─── GLASS CARD ─── */
+/* GLASS CARD */
 .card {
   background: var(--surface-card);
   border: 1px solid var(--border);
@@ -317,7 +317,7 @@ body {
   box-shadow: var(--shadow-md), var(--glow-violet);
 }
 
-/* ─── GREETING CARD (full width) ─── */
+/* GREETING CARD (full width) */
 .card-greeting {
   grid-column: 1 / -1;
   display: flex;
@@ -409,12 +409,12 @@ body {
   letter-spacing: 0.3px;
 }
 
-/* ─── CARD STAGGER ─── */
+/* CARD STAGGER */
 .card-timer { animation-delay: 0.08s; }
 .card-todo  { animation-delay: 0.16s; }
 .card-links { grid-column: 1 / -1; animation-delay: 0.24s; }
 
-/* ─── CARD HEADER ─── */
+/* CARD HEADER */
 .card-header {
   display: flex;
   align-items: center;
@@ -488,7 +488,7 @@ body {
   box-shadow: 0 0 0 2px rgba(124,58,237,0.35);
 }
 
-/* ─── SETTINGS PANEL ─── */
+/* SETTINGS PANEL */
 .settings-panel {
   background: var(--surface-input);
   border: 1px solid var(--border);
@@ -570,7 +570,7 @@ body {
   box-shadow: 0 0 0 3px rgba(124,58,237,0.3);
 }
 
-/* ─── TIMER ─── */
+/* TIMER */
 .timer-display {
   position: relative;
   display: flex;
@@ -686,7 +686,7 @@ body {
   border-color: var(--border-accent);
 }
 
-/* ─── TODO LIST ─── */
+/* TODO LIST */
 .todo-header-actions {
   display: flex;
   gap: 6px;
@@ -879,7 +879,7 @@ body {
 .task-btn.save:hover   { color: var(--emerald); border-color: var(--emerald); background: rgba(16,185,129,0.08); }
 .task-btn:focus-visible { box-shadow: 0 0 0 2px rgba(124,58,237,0.3); }
 
-/* ─── QUICK LINKS ─── */
+/* QUICK LINKS */
 .links-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
@@ -978,7 +978,7 @@ body {
 .link-delete:hover { background: var(--rose); color: #fff; border-color: var(--rose); }
 .link-delete:focus-visible { display: flex; box-shadow: 0 0 0 2px rgba(244,63,94,0.4); }
 
-/* ─── EMPTY STATE ─── */
+/* EMPTY STATE */
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -1003,7 +1003,7 @@ body {
   opacity: 0.8;
 }
 
-/* ─── MODAL ─── */
+/* MODAL */
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -1131,7 +1131,7 @@ body {
 }
 .btn-save:hover { opacity: 0.88; transform: translateY(-1px); }
 
-/* ─── TOAST ─── */
+/* TOAST */
 .toast {
   position: fixed;
   bottom: 28px;
@@ -1166,10 +1166,10 @@ body {
   box-shadow: 0 8px 32px rgba(0,0,0,0.14);
 }
 
-/* ─── UTILITY ─── */
+/* UTILITY */
 .hidden { display: none !important; }
 
-/* ─── RESPONSIVE — tablet ─── */
+/* RESPONSIVE — tablet */
 @media (max-width: 760px) {
   .header { height: 54px; }
 
@@ -1192,7 +1192,7 @@ body {
   }
 }
 
-/* ─── RESPONSIVE — mobile ─── */
+/* RESPONSIVE — mobile */
 @media (max-width: 480px) {
   .links-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
 
@@ -1211,14 +1211,14 @@ body {
   .card-greeting { border-radius: var(--r-lg); }
 }
 
-/* ─── RESPONSIVE — very small ─── */
+/* RESPONSIVE — very small */
 @media (max-width: 360px) {
   .brand-name { display: none; }
   .greeting-name { font-size: 1.5rem; }
   .links-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
-/* ─── REDUCED MOTION ─── */
+/* REDUCED MOTION */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
